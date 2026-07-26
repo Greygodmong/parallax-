@@ -19,7 +19,9 @@
     <div class="px-presented">Presented by</div>
     <div class="px-org">School of Electronics Engineering</div>
 
-    <a href="{% url 'registration_index' %}" class="btn-cta">Register Now &nbsp;<i class="fa-solid fa-arrow-right"></i></a>
+    <div class="hero-actions">
+      <a href="{% url 'registration_index' %}" class="btn-cta">Register Now &nbsp;<i class="fa-solid fa-arrow-right"></i></a>
+    </div>
 
     <div class="px-timer" id="heroTimer">
       <div class="timer-block">
@@ -62,22 +64,40 @@
     </div>
   </div>
 </section>
-
-</section>
 <section id="sponsors" class="section">
   <div class="wrap">
     <div class="tracks-header reveal">
-      <h2 class="sec-title">Powered by our partners</h2>
+      <h2 class="sec-title">Powered by our Partners</h2>
     </div>
-    <div class="sponsor-grid">
-      {% for i in "1234" %}
-      <article class="sponsor-card">
-        <div class="sponsor-logo-placeholder"><i class="fa-solid fa-building"></i></div>
-        <h3>Sponsor Name</h3>
-        <p>Two-line description of the sponsor and what they bring to Parallax 2026.</p>
-      </article>
+    {% if title_sponsor %}
+    <div class="title-sponsor reveal">
+      <span class="sponsor-tag">TITLE SPONSOR</span>
+      <div class="sponsor-card featured">
+        {% if title_sponsor.logo %}
+        <img src="{{ title_sponsor.logo.url }}" alt="{{ title_sponsor.name }} logo" class="sponsor-logo">
+        {% endif %}
+        <h3>{{ title_sponsor.name }}</h3>
+        {% if title_sponsor.tagline %}<p>{{ title_sponsor.tagline }}</p>{% endif %}
+      </div>
+    </div>
+    {% endif %}
+    {% if technical_sponsors %}
+    <div class="technical-sponsors reveal">
+      {% for sponsor in technical_sponsors %}
+      <div class="sponsor-card">
+        <span class="sponsor-tag small">TECHNICAL SPONSOR</span>
+        {% if sponsor.logo %}
+        <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}" class="sponsor-logo">
+        {% endif %}
+        <h3>{{ sponsor.name }}</h3>
+        {% if sponsor.tagline %}<p>{{ sponsor.tagline }}</p>{% endif %}
+      </div>
       {% endfor %}
     </div>
+    {% endif %}
+    {% if not title_sponsor and not technical_sponsors %}
+    <p class="sec-sub reveal" style="text-align:center;">Sponsor announcements coming soon.</p>
+    {% endif %}
   </div>
 </section>
 
